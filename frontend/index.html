@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Load Balancer Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <h1>Load Balancer Prediction Dashboard</h1>
+
+    <div class="stats-row">
+        <div class="card">
+            <h3>CPU Usage</h3>
+            <p class="value" id="cpu">--</p>
+            <span class="unit">%</span>
+        </div>
+        <div class="card">
+            <h3>Actual Memory</h3>
+            <p class="value" id="memory">--</p>
+            <span class="unit">%</span>
+        </div>
+        <div class="card">
+            <h3>LR Predicted</h3>
+            <p class="value" id="lr_predicted">--</p>
+            <span class="unit">%</span>
+        </div>
+        <div class="card">
+            <h3>RF Predicted</h3>
+            <p class="value" id="rf_predicted">--</p>
+            <span class="unit">%</span>
+        </div>
+    </div>
+
+    <div class="decision-box" id="decision">Waiting for data...</div>
+
+    <div class="servers-row" id="servers-row"></div>
+
+    <div class="charts-row">
+        <div class="chart-card">
+            <h2>Live Memory: Actual vs Predicted</h2>
+            <canvas id="memoryChart"></canvas>
+        </div>
+        <div class="chart-card">
+            <h2>Model Accuracy Comparison (R² Score)</h2>
+            <canvas id="accuracyChart"></canvas>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
